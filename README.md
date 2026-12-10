@@ -27,7 +27,7 @@
 
 </div>
 
-https://github.com/user-attachments/assets/fca93748-33b4-45be-86bb-8e1f289ef06a
+<p align="center"><img src="assets/teaser.jpg" alt="DUO's final map of a Replica room, cut on a slant into colour, semantics, depth and normals." width="100%"></p>
 
 > **TL;DR** DUO moves a camera through an unknown environment on a semantic 3D Gaussian Splatting map built online, and keeps seeking closer views and new directions on each object until it is reconstructed in detail, without sacrificing the rest of the scene.
 
