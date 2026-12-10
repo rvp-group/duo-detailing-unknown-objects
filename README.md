@@ -39,10 +39,6 @@ Active mapping decides how a camera should move to reconstruct an unknown enviro
 
 <img src="https://rvp-group.github.io/duo-detailing-unknown-objects/static/images/overview_hi.webp" alt="DUO's pipeline: the observation updates the online semantic Gaussian map and the planning state; the planning state's signals are painted on the Gaussians and rendered from candidate poses to select the next view; after the flight, the final map is refined." width="100%">
 
-## Project page
-
-The [project page](https://rvp-group.github.io/duo-detailing-unknown-objects/) has the summary video, the method step by step, and an interactive viewer of DUO's final maps on Replica: replay DUO's flight as its map grows, or compare its maps with ActiveSGM's in RGB, semantics, depth and normals. The viewer's maps are on Hugging Face: [ValerioSpagnoli/duo-demo](https://huggingface.co/datasets/ValerioSpagnoli/duo-demo).
-
 ## Citation
 
 ```bibtex
