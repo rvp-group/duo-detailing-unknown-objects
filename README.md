@@ -37,6 +37,8 @@ Active mapping decides how a camera should move to reconstruct an unknown enviro
 
 ## Method
 
+At each pose, the RGB-D frame and the classes of a 2D segmenter update an online semantic 3D Gaussian Splatting map, while the depth alone updates a voxel planning state that records which space is free, occupied or unknown, and from which distances and directions each surface has been seen. Three signals value what a new view would still add: Discovery (looking into unknown space), Coverage (seeing surfaces from new directions) and Objects (closer views and new directions on the classes not yet complete). The signals are painted on the Gaussians and rendered from every reachable pose, and a beam search picks the next view. Once every object class is complete, the flight stops and a final optimization refines the map.
+
 <img src="https://rvp-group.github.io/duo-detailing-unknown-objects/static/images/overview_hi.webp" alt="DUO's pipeline: the observation updates the online semantic Gaussian map and the planning state; the planning state's signals are painted on the Gaussians and rendered from candidate poses to select the next view; after the flight, the final map is refined." width="100%">
 
 ## Citation
