@@ -4,18 +4,316 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DUO: Detailing Unknown Objects via Active Mapping on Online Gaussian Splatting</title>
-  <style>
-    html, body { height: 100%; margin: 0; }
-    body {
-      display: flex; align-items: center; justify-content: center;
-      padding: 1.5rem; box-sizing: border-box; text-align: center;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: #0f1716; color: #e9efed;
-    }
-    h1 { margin: 0; max-width: 30ch; font-size: clamp(1.5rem, 4vw, 2.6rem); line-height: 1.25; font-weight: 600; }
-  </style>
+  <meta name="description" content="DUO: object-centric active mapping on an online semantic 3D Gaussian Splatting map.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+  <link rel="stylesheet" href="static/style.css?v=81">
+  <script src="static/hero.js?v=8" defer></script>
+  <script src="static/wordmark.js?v=7" defer></script>
+  <script src="static/demo.js?v=28" defer></script>
+  <script src="static/results.js?v=5" defer></script>
+  <script src="static/chapters.js?v=2" defer></script>
+  <script src="static/toc.js?v=4" defer></script>
+  <script src="static/lines.js?v=2" defer></script>
+  <script src="static/cite.js?v=1" defer></script>
+  <script src="static/walk.js?v=3" defer></script>
 </head>
 <body>
-  <h1>DUO: Detailing Unknown Objects via Active Mapping on Online Gaussian Splatting</h1>
+  <div class="backdrop" aria-hidden="true">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="static/video/hero_poster.jpg?v=6">
+      <source src="static/video/hero.mp4?v=6" type="video/mp4">
+    </video>
+    <div class="hero-veil"></div>
+    <div class="scroll-cue">
+      <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  </div>
+
+  <nav class="toc" aria-label="Sections">
+    <div class="toc-line" aria-hidden="true"><span></span></div>
+    <ol>
+      <li><a href="#top">DUO</a></li>
+      <li><a href="#video">Summary Video</a></li>
+      <li><a href="#method">Method Overview</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#citation">Citation</a></li>
+      <li><a href="#acknowledgments">Acknowledgments</a></li>
+    </ol>
+  </nav>
+
+  <main class="page" id="top">
+    <div class="stage-slot">
+    <div class="stage">
+    <header class="title-block">
+      <h1>
+        <span class="wordmark"><span class="wm-rgb">DUO</span><span class="wm-sem" aria-hidden="true"><span>D</span><span>U</span><span>O</span></span></span>
+        <span class="subtitle">
+          <span class="subtitle-line"><span class="initial">D</span>etailing <span class="initial">U</span>nknown <span class="initial">O</span>bjects</span>
+          <span class="subtitle-line">via Active Mapping on Online&nbsp;Gaussian&nbsp;Splatting</span>
+        </span>
+      </h1>
+      <p class="authors">
+        <a href="https://scholar.google.com/citations?user=2Ue63RsAAAAJ">Valerio Spagnoli</a>
+        <a href="https://scholar.google.com/citations?user=DQ3y3qIAAAAJ">Lorenzo De Rebotti</a>
+        <a href="https://scholar.google.com/citations?user=zmrlNmoAAAAJ">Emanuele Giacomini</a>
+        <a href="https://scholar.google.com/citations?user=yD-SFG4AAAAJ">Giorgio Grisetti</a>
+        <a href="https://scholar.google.com/citations?user=cZeizisAAAAJ">Luca Di Giammarino</a>
+      </p>
+      <p class="affiliation">Sapienza University of Rome, <a href="https://www.rvp-group.net/">RVP-Group</a></p>
+      <div class="logos">
+        <img src="static/images/logo_sapienza.webp?v=1" alt="Sapienza University of Rome" width="599" height="180">
+        <img src="static/images/logo_rvp.webp?v=1" alt="RVP Group" width="395" height="180">
+      </div>
+      <nav class="links" aria-label="Project links">
+        <span class="pill" aria-disabled="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          Paper
+        </span>
+        <a class="pill" href="https://arxiv.org/abs/2612.14840" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v4H4zM5 8v12h14V8M10 12h4"/></svg>
+          arXiv
+        </a>
+        <a class="pill" href="https://github.com/rvp-group/duo-detailing-unknown-objects" target="_blank" rel="noopener">
+          <svg class="filled" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          Code
+        </a>
+      </nav>
+
+      <p class="tldr"><strong>TL;DR</strong> DUO moves a camera through an unknown environment on a semantic 3D Gaussian Splatting map built online, and keeps seeking closer views and new directions on each object until it is reconstructed in detail, without sacrificing the rest of the scene.</p>
+
+    </header>
+
+    <div class="reveal">
+      <figure class="flythrough">
+        <video autoplay muted loop playsinline preload="auto" poster="static/video/flythrough_poster.jpg?v=5" aria-label="A flight through two of DUO's final maps, cut on a slant into colour, semantics, depth and normals">
+          <source src="static/video/flythrough.mp4?v=5" type="video/mp4">
+        </video>
+      </figure>
+    </div>
+    </div>
+    </div>
+
+    <section class="video" id="video" aria-labelledby="video-title">
+      <h2 id="video-title">Summary Video</h2>
+      <figure class="supplementary">
+        <video controls preload="metadata" playsinline poster="static/video/supplementary_poster.jpg?v=1" aria-label="DUO's supplementary video: the method and its results, with a voice-over">
+          <source src="static/video/supplementary.mp4?v=1" type="video/mp4">
+        </video>
+      </figure>
+      <div class="chapters" aria-label="The video's chapters">
+        <div class="chapter-track"></div>
+        <nav class="chapter-list" aria-label="Chapters">
+          <ol>
+            <li><button type="button" data-t="0.0"><time>0:00</time>Overview</button></li>
+            <li><button type="button" data-t="33.8"><time>0:33</time>Method</button></li>
+            <li><button type="button" data-t="152.8"><time>2:32</time>Results Replica</button></li>
+            <li><button type="button" data-t="197.2"><time>3:17</time>Results MP3D</button></li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <section class="overview" id="method" aria-labelledby="overview-title">
+      <h2 id="overview-title">Method Overview</h2>
+      <div class="walk">
+        <div class="walk-view">
+          <img class="walk-whole" src="static/images/overview_hi.webp" width="7590" height="2566" alt="" aria-hidden="true">
+          <div class="walk-layer">
+            <img src="static/images/overview_hi.webp" width="7590" height="2566" loading="lazy" alt="DUO's pipeline: the observation updates the online Gaussian map and the planning state; the planning state's signals are painted on the Gaussians and rendered from candidate poses to select the next view; after the flight, the final map is refined.">
+            <div class="walk-spot" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="walk-bar">
+          <button type="button" class="walk-prev" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <ol class="walk-steps" aria-label="Steps">
+            <li data-box="0 0 1 1">
+              <button type="button" aria-label="Step 1: Overview"><span>1</span><em>Overview</em></button>
+              <p hidden>At each pose, the RGB image <i>I<sub>t</sub></i>, the depth <i>D<sub>t</sub></i>, and the classes <i>L<sub>t</sub></i> update the online semantic 3DGS map 𝒢<sub><i>t</i></sub>, and <i>D<sub>t</sub></i> alone updates the planning state. The two are coupled. The voxels of the planning state inherit their classes from the Gaussians (Classes), and the Gaussians in observed free space are pruned (Pruning). The signals of the planning state are painted on the Gaussians and rendered from candidate poses to select the next pose. After the flight, a final refinement optimizes the map.</p>
+            </li>
+            <li data-box="0.009 0.11 0.166 0.5">
+              <button type="button" aria-label="Step 2: Observation"><span>2</span><em>Observation</em></button>
+              <p hidden>At each step, the camera observes a colour image and a depth image, and a 2D segmenter assigns an object class to each pixel.</p>
+            </li>
+            <li data-box="0.009 0.535 0.388 0.455">
+              <button type="button" aria-label="Step 3: Online Gaussian Map"><span>3</span><em>Online Gaussian Map</em></button>
+              <p hidden>The frame updates the online semantic Gaussian map. New Gaussians are seeded where the map does not explain the frame yet. Each Gaussian accumulates the class evidence of the frames that see it. After each view, the map is optimized for fifty iterations, on the new frame or on a past one.</p>
+            </li>
+            <li data-box="0.177 0.11 0.218 0.4364">
+              <button type="button" aria-label="Step 4: Planning State"><span>4</span><em>Planning State</em></button>
+              <p hidden>The depth alone updates a voxel planning state: which space is free, occupied, or unknown, and from which distances and directions each surface has been observed. The voxels take their classes from the Gaussians, and the Gaussians floating in free space are pruned.</p>
+            </li>
+            <li data-box="0.397 0.11 0.221 0.18">
+              <button type="button" aria-label="Step 5: Signal Computation"><span>5</span><em>Signal Computation</em></button>
+              <p hidden>From this state, three signals value what a new view would still add. Discovery rewards looking past the frontier, into unknown space. Coverage rewards seeing surfaces from new directions. Objects rewards closer views and new directions on the object classes that are not yet complete.</p>
+            </li>
+            <li data-box="0.425 0.287 0.193 0.627">
+              <button type="button" aria-label="Step 6: Gaussian Painting"><span>6</span><em>Gaussian Painting</em></button>
+              <p hidden>Each Gaussian is painted with the values of its voxel. Rendering the painted map from a candidate pose adds up what that view would bring, and hidden surfaces do not count.</p>
+            </li>
+            <li data-box="0.62 0.11 0.225 0.8033">
+              <button type="button" aria-label="Step 7: View Selection"><span>7</span><em>View Selection</em></button>
+              <p hidden>Rendering is fast, so every reachable pose is scored, and a beam search extends the best sequences of poses.</p>
+            </li>
+            <li data-box="0 0 1 1">
+              <button type="button" aria-label="Step 8: The Loop"><span>8</span><em>The Loop</em></button>
+              <p hidden>The camera moves to the first pose of the best sequence, takes a new frame, and the loop repeats.</p>
+            </li>
+            <li data-box="0.853 0.11 0.143 0.81">
+              <button type="button" aria-label="Step 9: Final Map"><span>9</span><em>Final Map</em></button>
+              <p hidden>Once every object class is complete, the flight stops, and a final optimization refines the semantic Gaussian map. Objects in detail, without sacrificing the scene.</p>
+            </li>
+          </ol>
+          <button type="button" class="walk-next" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="walk-text" aria-live="polite">
+          <h3></h3>
+          <p></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+      <p class="demo-intro">DUO's final maps, refined after the flight. Pick a scene, and slide between its Gaussians in colour and by class; pick a class on the right to see only it. Compare them with ActiveSGM's map <a class="cite" href="#ack-activesgm">[1]</a>, after its own flight and refinement from the same start: DUO on the left, it on the right, in RGB, semantics, depth, or normals. Or switch the mode to the flight's replay: DUO's map grows as the camera goes, seen from above or in first person.</p>
+      <div class="demo-controls">
+        <div class="demo-scenes" role="group" aria-label="Scene"></div>
+        <div class="demo-options">
+          <label class="demo-compare demo-view-mode">Mode
+            <select>
+              <option value="replay" selected>Flight replay</option>
+              <option value="activesgm">Compare with ActiveSGM</option>
+            </select>
+          </label>
+          <div class="demo-pane demo-pane-compare" inert>
+          <div class="demo-modes" role="group" aria-label="What to compare" inert>
+            <button type="button" data-mode="rgb" aria-pressed="true" style="--i: 0">RGB</button>
+            <button type="button" data-mode="semantics" aria-pressed="false" style="--i: 1">Semantics</button>
+            <button type="button" data-mode="depth" aria-pressed="false" style="--i: 2">Depth</button>
+            <button type="button" data-mode="normals" aria-pressed="false" style="--i: 3">Normals</button>
+          </div>
+          </div>
+          <div class="demo-pane demo-flight open" role="group" aria-label="The flight's replay">
+          <button type="button" class="flight-play" aria-label="Play the flight">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          </button>
+          <input type="range" class="flight-seek" min="0" max="1" step="any" value="1" aria-label="The flight's pose">
+          <span class="flight-pose">View 1 / 1</span>
+          <button type="button" class="flight-speed" aria-label="Playback speed">1×</button>
+          <label class="flight-path"><input type="checkbox" checked> Show path</label>
+          <button type="button" class="flight-fpv" aria-label="Switch to the first-person view">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>
+            <span>Third-person view</span>
+          </button>
+        </div>
+        </div>
+      </div>
+      <div class="demo-stage">
+      <div class="demo-view">
+        <canvas aria-label="The selected scene's Gaussians; drag to orbit, scroll to zoom, right-drag or shift-drag to pan, double-click to reset"></canvas>
+        <canvas class="demo-path" aria-hidden="true"></canvas>
+        <span class="demo-fpv-tag" aria-hidden="true">First person</span>
+        <div class="demo-status" hidden>
+          <span class="demo-label">Loading…</span>
+          <div class="demo-bar"><span></span></div>
+        </div>
+        <span class="demo-tag demo-tag-left" aria-hidden="true"><span>RGB</span></span>
+        <span class="demo-tag demo-tag-right" aria-hidden="true"><span>Semantics</span></span>
+        <div class="demo-split" role="slider" tabindex="0" aria-label="Split between RGB, on the left, and semantics, on the right" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <span class="demo-knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+        </div>
+      </div>
+      <nav class="demo-classes" aria-label="The scene's classes: pick one to see only it in colour">
+        <h3>Classes</h3>
+        <ul></ul>
+      </nav>
+      </div>
+      <div class="results">
+        <h3 class="results-title">Matterport3D: DUO against ActiveSGM</h3>
+        <p class="results-intro">The houses, larger, as orbits of the two final maps from the same camera: DUO on the left of the cut, ActiveSGM <a class="cite" href="#ack-activesgm">[1]</a> on the right.</p>
+        <div class="results-modes" role="group" aria-label="What to compare">
+          <button type="button" data-mode="rgb" aria-pressed="true">RGB</button>
+          <button type="button" data-mode="semantics" aria-pressed="false">Semantics</button>
+          <button type="button" data-mode="depth" aria-pressed="false">Depth</button>
+          <button type="button" data-mode="normals" aria-pressed="false">Normals</button>
+        </div>
+        <div class="results-grid">
+          <figure class="results-tile" data-scene="GdvgFV5R1Z5">
+            <div class="results-view">
+              <video muted loop playsinline preload="none" poster="static/video/compare/GdvgFV5R1Z5.jpg?v=2" aria-label="GdvgFV5R1Z5, RGB: DUO on the left, ActiveSGM on the right"></video>
+              <video muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="results-tag results-tag-left" aria-hidden="true">DUO (ours)</span>
+              <span class="results-tag results-tag-right" aria-hidden="true">ActiveSGM</span>
+            </div>
+            <figcaption>GdvgFV5R1Z5</figcaption>
+          </figure>
+          <figure class="results-tile" data-scene="gZ6f7yhEvPG">
+            <div class="results-view">
+              <video muted loop playsinline preload="none" poster="static/video/compare/gZ6f7yhEvPG.jpg?v=2" aria-label="gZ6f7yhEvPG, RGB: DUO on the left, ActiveSGM on the right"></video>
+              <video muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="results-tag results-tag-left" aria-hidden="true">DUO (ours)</span>
+              <span class="results-tag results-tag-right" aria-hidden="true">ActiveSGM</span>
+            </div>
+            <figcaption>gZ6f7yhEvPG</figcaption>
+          </figure>
+          <figure class="results-tile" data-scene="HxpKQynjfin">
+            <div class="results-view">
+              <video muted loop playsinline preload="none" poster="static/video/compare/HxpKQynjfin.jpg?v=2" aria-label="HxpKQynjfin, RGB: DUO on the left, ActiveSGM on the right"></video>
+              <video muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="results-tag results-tag-left" aria-hidden="true">DUO (ours)</span>
+              <span class="results-tag results-tag-right" aria-hidden="true">ActiveSGM</span>
+            </div>
+            <figcaption>HxpKQynjfin</figcaption>
+          </figure>
+          <figure class="results-tile" data-scene="pLe4wQe7qrG">
+            <div class="results-view">
+              <video muted loop playsinline preload="none" poster="static/video/compare/pLe4wQe7qrG.jpg?v=2" aria-label="pLe4wQe7qrG, RGB: DUO on the left, ActiveSGM on the right"></video>
+              <video muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="results-tag results-tag-left" aria-hidden="true">DUO (ours)</span>
+              <span class="results-tag results-tag-right" aria-hidden="true">ActiveSGM</span>
+            </div>
+            <figcaption>pLe4wQe7qrG</figcaption>
+          </figure>
+          <figure class="results-tile" data-scene="YmJkqBEsHnH">
+            <div class="results-view">
+              <video muted loop playsinline preload="none" poster="static/video/compare/YmJkqBEsHnH.jpg?v=2" aria-label="YmJkqBEsHnH, RGB: DUO on the left, ActiveSGM on the right"></video>
+              <video muted loop playsinline preload="none" aria-hidden="true"></video>
+              <span class="results-tag results-tag-left" aria-hidden="true">DUO (ours)</span>
+              <span class="results-tag results-tag-right" aria-hidden="true">ActiveSGM</span>
+            </div>
+            <figcaption>YmJkqBEsHnH</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="citation" id="citation" aria-labelledby="citation-title">
+      <h2 id="citation-title">Citation</h2>
+      <div class="bibtex">
+        <button type="button" class="copy" aria-label="Copy the BibTeX">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+          <span>Copy</span>
+        </button>
+<pre><code>@article{spagnoli2026duo,
+  title   = {{DUO}: Detailing Unknown Objects via Active Mapping on Online Gaussian Splatting},
+  author  = {Spagnoli, Valerio and De Rebotti, Lorenzo and Giacomini, Emanuele and
+             Grisetti, Giorgio and Di Giammarino, Luca},
+  journal = {arXiv preprint arXiv:2612.14840},
+  year    = {2026}
+}</code></pre>
+      </div>
+    </section>
+    <section class="ack" id="acknowledgments" aria-labelledby="ack-title">
+      <h2 id="ack-title">Acknowledgments</h2>
+      <p>We thank the authors of ActiveSGM <a class="cite" href="#ack-activesgm">[1]</a>, MAGICIAN <a class="cite" href="#ack-magician">[2]</a>, gsplat <a class="cite" href="#ack-gsplat">[3]</a>, and OneFormer <a class="cite" href="#ack-oneformer">[4]</a> for releasing their code.</p>
+      <ol class="refs">
+        <li id="ack-activesgm">Liyan Chen, Huangying Zhan, Hairong Yin, Yi Xu, Philippos Mordohai. <em>Understanding while Exploring: Semantics-driven Active Mapping.</em> NeurIPS 2025.</li>
+        <li id="ack-magician">Shiyao Li, Antoine Guédon, Shizhe Chen, Vincent Lepetit. <em>MAGICIAN: Efficient Long-Term Planning with Imagined Gaussians for Active Mapping.</em> CVPR 2026.</li>
+        <li id="ack-gsplat">Vickie Ye, Ruilong Li, Justin Kerr, Matias Turkulainen, Brent Yi, Zhuoyang Pan, Otto Seiskari, Jianbo Ye, Jeffrey Hu, Matthew Tancik, Angjoo Kanazawa. <em>gsplat: An Open-Source Library for Gaussian Splatting.</em> JMLR 26(34), 2025.</li>
+        <li id="ack-oneformer">Jitesh Jain, Jiachen Li, MangTik Chiu, Ali Hassani, Nikita Orlov, Humphrey Shi. <em>OneFormer: One Transformer to Rule Universal Image Segmentation.</em> CVPR 2023.</li>
+      </ol>
+    </section>
+  </main>
 </body>
 </html>
