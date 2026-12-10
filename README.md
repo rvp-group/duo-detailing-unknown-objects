@@ -14,7 +14,7 @@
 </p>
 
 <p>
-<a href="https://www.uniroma1.it/"><img src="https://rvp-group.github.io/duo-detailing-unknown-objects/static/images/logo_sapienza.webp" alt="Sapienza University of Rome" height="56"></a>
+<a href="https://www.uniroma1.it/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo_sapienza_white.png"><img src="https://rvp-group.github.io/duo-detailing-unknown-objects/static/images/logo_sapienza.webp" alt="Sapienza University of Rome" height="56"></picture></a>
 &nbsp;&nbsp;&nbsp;
 <a href="https://www.rvp-group.net/"><img src="https://rvp-group.github.io/duo-detailing-unknown-objects/static/images/logo_rvp.webp" alt="RVP-Group" height="56"></a>
 </p>
