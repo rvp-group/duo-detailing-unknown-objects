@@ -185,7 +185,7 @@ chair's, a table's colours), a disc of the letters in class colours over the tea
 }
 
 .authors a,
-.affiliation a {  /* each author to their Google Scholar page, and the lab to its site: underlined in a light teal, so it
+.affiliation a {  /* each author to their page, and the lab to its site: underlined in a light teal, so it
 reads as a link */
   color: inherit;
   text-decoration: none;
@@ -224,7 +224,7 @@ reads as a link */
   width: auto;
 }
 
-/* the links: pills, dark on the light veil; Paper and arXiv not out yet, so greyed and not clickable */
+/* the links: pills, dark on the light veil (Paper: the arXiv PDF; arXiv: its page) */
 .links {
   margin: 2.7rem 0 0;
   display: flex;
@@ -277,12 +277,6 @@ a.pill:focus-visible {
 a.pill:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
-}
-
-.pill[aria-disabled="true"] {
-  background: #e4e8e8;
-  color: #7f8a89;
-  cursor: not-allowed;
 }
 
 /* the arrow at the bottom of the opening, bobbing gently: there is more below */
