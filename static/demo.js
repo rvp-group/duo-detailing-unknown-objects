@@ -42,6 +42,8 @@
   const COV_K = 1e4;  // the covariance is packed times this, so the small ones keep their precision in half floats
   const METHODS = { activesgm: { name: "ActiveSGM", colour: "#e07b39" } };  // the competitors, their path's colour
   const MODES = { rgb: 1, semantics: 2, depth: 3, normals: 4 };
+  // what is used in the viewer, counted as events by GoatCounter (index.html; nothing counted on localhost)
+  const track = (path, title) => window.goatcounter?.count?.({ path: `viewer/${path}`, title, event: true });
 
   const gl = canvas.getContext("webgl2", { antialias: false, premultipliedAlpha: true, alpha: true });
   if (!gl) {
@@ -782,7 +784,7 @@ void main() {
   }
   playButton.addEventListener("click", () => {
     if (!flight) return;
-    if (flight.playing) { flight.playing = false; showFlight(); } else play();
+    if (flight.playing) { flight.playing = false; showFlight(); } else { play(); track("flight-replay", "Flight replay played"); }
   });
   seek.addEventListener("input", () => {
     flight.t = Number(seek.value);
@@ -825,7 +827,7 @@ void main() {
   }
   viewMode.addEventListener("change", () => {
     const v = viewMode.value;
-    if (v === "replay") setReplay(true); else setReplay(false, v);
+    if (v === "replay") setReplay(true); else { setReplay(false, v); track(`compare-${v}`, `Compare with ${METHODS[v].name}`); }
   });
 
   // the path over the map (the free view only): flown in teal, the rest dashed, the camera a frustum at its pose
@@ -1080,6 +1082,7 @@ void main() {
     if (!b) return;
     select(sceneButtons, b);
     load(scenes.find((s) => s.id === b.dataset.scene));
+    track(`scene/${b.dataset.scene}`, `Scene ${b.dataset.scene} opened`);
   });
 
   // the first scene loads once the demo comes near the screen
