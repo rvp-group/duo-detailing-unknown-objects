@@ -224,6 +224,10 @@ reads as a link */
   width: auto;
 }
 
+.logos .logo-rvp {  /* the voxel letters are heavy: a little smaller, to weigh as Sapienza's */
+  height: 3.3rem;
+}
+
 /* the links: pills, dark on the light veil (Paper: the arXiv PDF; arXiv: its page) */
 .links {
   margin: 2.7rem 0 0;
@@ -255,6 +259,11 @@ reads as a link */
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.pill .pill-emoji {  /* Hugging Face's own mark, the emoji, at the icons' size */
+  font-size: 1.1em;
+  line-height: 1;
 }
 
 .pill svg.filled {

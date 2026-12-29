@@ -36,7 +36,7 @@
   const BASE = "static/demo/";  // the scenes' list, with the page
   // the maps themselves (823 MB): on Hugging Face, too heavy for GitHub Pages
   const MAPS = location.hostname === "localhost" && new URLSearchParams(location.search).has("local")
-    ? BASE : "https://huggingface.co/datasets/ValerioSpagnoli/duo-demo/resolve/main/";
+    ? BASE : "https://huggingface.co/datasets/ValerioSpagnoli/duo-detailing-unknown-objects/resolve/main/";
   const DATA = "?v=5";  // the export's version: a new one is not taken from the cache
   const FOVY = (55 * Math.PI) / 180;
   const COV_K = 1e4;  // the covariance is packed times this, so the small ones keep their precision in half floats
